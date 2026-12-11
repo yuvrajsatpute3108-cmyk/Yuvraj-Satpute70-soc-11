@@ -2,62 +2,48 @@
 #include<string>
 using namespace std;
 
-class Book {
-private:
-int bookId;
-string title;
-string author;
-float price;
-static int bookCount;
+class student
+{ 
+    
+    
+    private:
+string name;
+int rollno;
+float marks[3];
+float total,avg;
 
-public:
-Book(int id = 0, string t = "unknown", string a = "unknown", float p = 0.0) {
-bookId = id;
-title = t;
-author = a;
-price = p;
-bookCount++;
-cout<<"Book created. Total books:" << bookCount << endl;
+    public:
+    void getdata()
+    {
+cout<<"Enter Roll no"<<endl;
+    cin>>rollno;
+    cout<<"Enter Name"<<endl;
+    cin>>name;
+    cout<<"marks of subject 1"<<endl;
+        cin>>marks[0];
+ cout<<"marks of subject 2"<<endl;
+        cin>>marks[1];
+ cout<<"marks of subject 3"<<endl;
+        cin>>marks[2];
+  };
+void calculate()
+{
+total= marks[0]+marks[1]+marks[2];
+avg= total/3;
 }
-
-Book(const Book & b) {
-bookId = b.bookId;
-title = b.title;
-author = b.author;
-price = b.price;
-bookCount++;
-cout<<"Book copied. Total books:" << bookCount << endl;
-}
-
-~Book () {
-bookCount --;
-cout<<"Book destroyed. Total books:" << bookCount << endl;
-}
-
-void display () const {
-cout << " Book ID: " << bookId << endl ;
-cout << " Title : " << title << endl ;
-cout << " Author : " << author << endl ;
-cout << " Price : " << price << endl ;
-}
-
-static int getBookCount() {
-return bookCount;
+void display()
+{
+cout<<"Total mark's="<<total<<endl;
+cout<<"Avarage="<<avg<<endl;
 }
 };
 
-int Book::bookCount = 0;
+  int main()
+{
+    student s1;
+    s1.getdata();
+    s1.calculate();
+    s1.display();
 
-int main() {
-Book b1(101, "C++ Programming", "Bjarne Stroustrup", 4500);
-b1.display();
-
-Book b2(b1);
-b2.display();
-
-cout<<"Total books:" << Book::getBookCount() << endl;
-return 0;
-}
-
-
-
+    return 0;
+} 
