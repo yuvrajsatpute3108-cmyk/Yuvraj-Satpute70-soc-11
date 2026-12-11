@@ -1,13 +1,25 @@
-#include<iostream>
+#include <iostream>
 using namespace std;
-int main()
+class number
 {
-    int i;
-    i=1;
-    while (i<=30)
+    public:
+
+    int a,square;
+
+    void getdata()
     {
-        cout<<i<<endl;
-        i++;
+        cout<<"num is:"<<endl;
+        cin>>a;
+        square=a*a;      
     }
-    return 0;
+void display()
+    {
+         cout<<"square of num is:"<<square<<endl;  
+    }  
+};
+int main() 
+{ number w1;
+    w1.getdata();
+    w1.display();
+return 0;
 }
