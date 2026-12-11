@@ -1,49 +1,32 @@
-#include<iostream>
-#include<string>
+#include <iostream>
 using namespace std;
+class whole
+{
+    public:
+    int a,b,c;
 
-class Employee {
-private:
-int empId;
-string name;
-float basicSalary;
-float bonus;
-float totalSalary;
-
-public:
-Employee() : empId(0), name("Unknown"), basicSalary(0), bonus(0), totalSalary(0) {
-cout<<"Default constructor called" <<endl;
-}
-
-Employee(int id, string n, float salary, float b) {
-empId = id;
-name = n;
-basicSalary = salary;
-bonus = b;
-calculateTotalSalary();
-cout<<"Parameterized constructor called" << endl;
-}
-
-void calculateTotalSalary() {
-totalSalary = basicSalary + bonus;
-}
-
-void display() const {
-cout<<"Employee ID:" << empId << endl;
-cout<<"Name:" << name << endl;
-cout<<"Basic Salary:" << basicSalary << endl;
-cout<<"Bonus:" << bonus << endl;
-cout<<"Total Salary:" << totalSalary << endl;
+    void getdata()
+    {
+        cout<<"num 1:"<<endl;
+        cin>>a;
+        cout<<"num 2:"<<endl;
+        cin>>b;
+        c=a+b;
+    }
+void display()
+    {
+    if  (c%2==0)
+{ cout<<"num is even"<<endl;
+    }
+    else
+    {
+        cout<<"num is odd";
+    } 
 }
 };
-
-int main() {
-Employee emp1;
-emp1.display();
-
-Employee emp2(101,"John Doe", 50000, 10000);
-emp2.display();
-
+int main() 
+{ whole w1;
+    w1.getdata();
+    w1.display();
 return 0;
 }
-
