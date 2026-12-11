@@ -1,149 +1,63 @@
 #include <iostream>
 #include <string>
-#include <exception>
 using namespace std;
 
-class NegativeBalanceException : public exception {
-public:
-    const char* what() const noexcept override {
-        return "Balance cannot be negative!";
-    }
-};
-
-class InsufficientFundsException : public exception {
-public:
-    const char* what() const noexcept override {
-        return "Insufficient funds for withdrawal!";
-    }
-};
-
-class InvalidAmountException : public exception {
-public:
-    const char* what() const noexcept override {
-        return "Invalid amount! Amount must be positive.";
-    }
-};
-
-class DivideByZeroException : public exception {
-public:
-    const char* what() const noexcept override {
-        return "Division by zero is not allowed!";
-    }
-};
-
-class BankAccount {
-private:
-    string accountHolder;
-    int accountNumber;
-    double balance;
+class student 
+{
+    int rollno;
+    string name, result;
+    float marks_sub1, marks_sub2, marks_sub3, total, percent;
 
 public:
-    BankAccount(string holder, int number, double initialBalance) {
-        accountHolder = holder;
-        accountNumber = number;
-        if (initialBalance < 0) {
-            throw NegativeBalanceException();
-        }
-        balance = initialBalance;
+    void acceptdetail() 
+    {
+        cout << "Enter Rollno: ";
+        cin >> rollno;
+        cout << "Enter name: ";
+        getline(cin >> ws, name);
+        cout << "Marks of subject1: ";
+        cin >> marks_sub1;
+        cout << "Marks of subject2: ";
+        cin >> marks_sub2;
+        cout << "Marks of subject3: ";
+        cin >> marks_sub3;
     }
 
-    void deposit(double amount) {
-        if (amount <= 0) {
-            throw InvalidAmountException();
-        }
-        balance += amount;
-        cout << "Deposited: " << amount << ". New balance: " << balance << endl;
-    }
+    void calcresult() 
+    {
+        total = marks_sub1 + marks_sub2 + marks_sub3;
+        percent = (total / 300.0f) * 100;
 
-    void withdraw(double amount) {
-        if (amount <= 0) {
-            throw InvalidAmountException();
-        }
-        if (amount > balance) {
-            throw InsufficientFundsException();
-        }
-        balance -= amount;
-        cout << "Withdrawn: " << amount << ". Remaining balance: " << balance << endl;
-    }
-
-    double getBalance() const { return balance; }
-
-    void displayAccount() const {
-        cout << "Account Holder: " << accountHolder << endl;
-        cout << "Account Number: " << accountNumber << endl;
-        cout << "Balance: " << balance << endl;
-    }
-};
-
-double divideNumbers(double numerator, double denominator) {
-    if (denominator == 0) {
-        throw DivideByZeroException();
-    }
-    return numerator / denominator;
-}
-
-void processBankTransaction(BankAccount &account, double amount,
-                            int transactionType) {
-    try {
-        if (transactionType == 1) {
-            account.deposit(amount);
-        } else if (transactionType == 2) {
-            account.withdraw(amount);
+        if (percent > 60) {
+            result = "First Class";
+        } else if (percent > 50) {
+            result = "Second Class";
+        } else if (percent > 40) {
+            result = "Pass";
         } else {
-            cout << "Invalid transaction type!" << endl;
+            result = "Fail";
         }
-    } catch (const InvalidAmountException &e) {
-        cerr << "Amount Error: " << e.what() << endl;
-    } catch (const InsufficientFundsException &e) {
-        cerr << "Funds Error: " << e.what() << endl;
-    } catch (const exception &e) {
-        cerr << "Unexpected error: " << e.what() << endl;
-    }
-}
-
-int main() {
-    cout << "=== Division by Zero ===" << endl;
-    try {
-        cout << "10 / 2 = " << divideNumbers(10, 2) << endl;
-        cout << "10 / 0 = ";
-        cout << divideNumbers(10, 0) << endl;
-    } catch (const DivideByZeroException &e) {
-        cerr << "Division Error: " << e.what() << endl;
     }
 
-    cout << "\n=== Bank Account - Multiple Exceptions ===" << endl;
-    try {
-        BankAccount account1("John Doe", 1001, 1000);
-        account1.displayAccount();
-        account1.deposit(500);
-        account1.withdraw(2000);
-    } catch (const InsufficientFundsException &e) {
-        cerr << "Transaction Error: " << e.what() << endl;
-    } catch (const NegativeBalanceException &e) {
-        cerr << "Account Creation Error: " << e.what() << endl;
-    } catch (const InvalidAmountException &e) {
-        cerr << "Amount Error: " << e.what() << endl;
+    void displayinfo() 
+    {
+        cout << "\n----student detail-----" << endl;
+        cout << "Rollno is: " << rollno << endl;
+        cout << "Name is: " << name << endl;
+        cout << "Subject 1 marks: " << marks_sub1 << endl;
+        cout << "Subject 2 marks: " << marks_sub2 << endl;
+        cout << "Subject 3 marks: " << marks_sub3 << endl;
+        cout << "Total Marks: " << total << endl;
+        cout << "Percent: " << percent << "%" << endl;
+        cout << "Result: " << result << endl;
     }
+};
 
-    cout << "\n=== Multiple Catch Blocks ===" << endl;
-    try {
-        BankAccount account2("Jane Smith", 1002, 500);
-        account2.deposit(-100);
-    } catch (const InvalidAmountException &e) {
-        cerr << "Error: " << e.what() << endl;
-    } catch (const exception &e) {
-        cerr << "Error: " << e.what() << endl;
-    }
-
-    cout << "\n=== Complete Transaction Processing ===" << endl;
-    try {
-        BankAccount account3("Alice Johnson", 1003, 2000);
-        account3.displayAccount();
-        processBankTransaction(account3, 500, 1);
-        processBankTransaction(account3, 3000, 2);
-    } catch (const exception &e) {
-        cerr << "Fatal error: " << e.what() << endl;
-    }
-
+int main() 
+{
+    student s1;
+    s1.acceptdetail();
+    s1.calcresult();
+    s1.displayinfo();
     return 0;
 }
